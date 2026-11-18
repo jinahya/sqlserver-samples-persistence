@@ -20,8 +20,8 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.mapped.pr
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
-import com.github.jinahya.sqlserver.sample.persistence.common.HeirarchyidAttributeConverter;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.HierarchyidAttributeConverter;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsDefault;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsDescription;
 import jakarta.persistence.Basic;
@@ -175,7 +175,7 @@ public abstract class MappedProductDocument {
      *
      * @return current value of {@value #ATTRIBUTE_NAME_DOCUMENT_NODE} attribute.
      */
-    public Heirarchyid getDocumentNode() {
+    public Hierarchyid getDocumentNode() {
         return documentNode;
     }
 
@@ -185,7 +185,7 @@ public abstract class MappedProductDocument {
      *
      * @param documentNode new value for {@value #ATTRIBUTE_NAME_DOCUMENT_NODE} attribute.
      */
-    protected void setDocumentNode(final Heirarchyid documentNode) {
+    protected void setDocumentNode(final Hierarchyid documentNode) {
         this.documentNode = documentNode;
     }
 
@@ -223,11 +223,11 @@ public abstract class MappedProductDocument {
     // Persistence applies no converter to an identifier attribute (Hibernate ORM does, as an extension), so the
     // class is keyless; not updatable: part of the primary key
     @NotNull
-    @Convert(converter = HeirarchyidAttributeConverter.class)
+    @Convert(converter = HierarchyidAttributeConverter.class)
     @Basic(optional = false)
     @Column(name = COLUMN_NAME_DOCUMENT_NODE, nullable = false, insertable = true, updatable = false,
             comment = "Document identification number. Foreign key to Document.DocumentNode.")
-    private Heirarchyid documentNode;
+    private Hierarchyid documentNode;
 
     // ---------------------------------------------------------------------------------------------
     // the database's DEFAULT (getdate()) fills it on an INSERT; the date and time the record was

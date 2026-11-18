@@ -30,7 +30,7 @@
  */
 module com.github.jinahya.sqlserver.sample.persistence.adventureworks {
 
-    // HumanResources.Employee.OrganizationNode; MappedEmployee returns a Heirarchyid
+    // HumanResources.Employee.OrganizationNode; MappedEmployee returns a Hierarchyid
     requires transitive com.github.jinahya.sqlserver.sample.persistence.common;
     requires transitive jakarta.persistence;
     requires transitive jakarta.validation;

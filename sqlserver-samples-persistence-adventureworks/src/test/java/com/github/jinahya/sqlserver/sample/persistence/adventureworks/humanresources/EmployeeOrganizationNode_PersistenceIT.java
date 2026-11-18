@@ -20,7 +20,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.humanreso
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
 
 /**
- * Checks {@link Heirarchyid} against what SQL Server does with
+ * Checks {@link Hierarchyid} against what SQL Server does with
  * {@code HumanResources.Employee.OrganizationNode} and with {@code hierarchyid::Parse}.
  */
 @SuppressWarnings({
@@ -65,8 +65,8 @@ class EmployeeOrganizationNode_PersistenceIT {
                 final var node = employee.getOrganizationNode();
                 assertThat(node).as("OrganizationNode of %s", row[0]).hasToString((String) row[1]);
                 assertThat(node.getLevel()).isEqualTo(((Number) row[2]).intValue());
-                assertThat(node.getAncestor(1)).isEqualTo(Heirarchyid.decode((byte[]) row[3]));
-                assertThat(Heirarchyid.parse((String) row[1])).isEqualTo(node);
+                assertThat(node.getAncestor(1)).isEqualTo(Hierarchyid.decode((byte[]) row[3]));
+                assertThat(Hierarchyid.parse((String) row[1])).isEqualTo(node);
             }
             return null;
         }));
@@ -83,7 +83,7 @@ class EmployeeOrganizationNode_PersistenceIT {
                                                                     ORDER BY e.OrganizationNode""")
                     .getResultList();
             final var decoded = nodes.stream()
-                    .map(b -> Optional.ofNullable(b).map(Heirarchyid::decode).orElse(null))
+                    .map(b -> Optional.ofNullable(b).map(Hierarchyid::decode).orElse(null))
                     .toList();
             assumeThat(decoded).isNotEmpty();
             assertThat(decoded).isSortedAccordingTo(
@@ -114,9 +114,9 @@ class EmployeeOrganizationNode_PersistenceIT {
                                 .getSingleResult()
                 )
         );
-        final var node = Heirarchyid.parse(string);
+        final var node = Hierarchyid.parse(string);
         assertThat(node.getBytes()).as("the bytes of %s", string).isEqualTo(expected);
-        assertThat(Heirarchyid.decode(expected)).hasToString(string);
+        assertThat(Hierarchyid.decode(expected)).hasToString(string);
     }
 
     @DisplayName(
@@ -135,7 +135,7 @@ class EmployeeOrganizationNode_PersistenceIT {
                     .toList();
             assumeThat(ids).hasSize(2);
             // no installed node is this deep, so the unique index on the column takes it
-            final var node = Heirarchyid.parse("/99/-7.13/4294972496/");
+            final var node = Hierarchyid.parse("/99/-7.13/4294972496/");
             em.find(Employee.class, ids.get(0)).setOrganizationNode(node);
             em.find(Employee.class, ids.get(1)).setOrganizationNode(null);
             em.flush();

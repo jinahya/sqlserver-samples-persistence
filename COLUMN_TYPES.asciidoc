@@ -854,8 +854,8 @@ See link:{data-types}#other-data-types[Other data types].
 the identifier of `Production.Document`, is a `String`.
 
 A typed `xml` column is the class which binds its schema collection, and an untyped one a `String`; see
-`README.md`. `hierarchyid` and `geography` are `-common`'s `Heirarchyid` and `Geography`, through
-`HeirarchyidAttributeConverter` and `GeographyAttributeConverter`.
+`README.md`. `hierarchyid` and `geography` are `-common`'s `Hierarchyid` and `Geography`, through
+`HierarchyidAttributeConverter` and `GeographyAttributeConverter`.
 
 === `uniqueidentifier`
 
@@ -946,7 +946,7 @@ See link:https://learn.microsoft.com/en-us/sql/t-sql/data-types/hierarchyid-data
 | Declared as | Java type | Database | Count | Columns
 
 | `hierarchyid`
-| `Heirarchyid`
+| `Hierarchyid`
 | AdventureWorks
 | 3
 | `HumanResources.Employee.OrganizationNode`, `Production.Document.DocumentNode`, `Production.ProductDocument.DocumentNode`

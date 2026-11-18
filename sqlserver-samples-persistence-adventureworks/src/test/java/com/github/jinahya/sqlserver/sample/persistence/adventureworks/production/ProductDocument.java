@@ -21,7 +21,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  */
 
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.mapped.production.MappedProductDocument;
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -60,7 +60,7 @@ public class ProductDocument
                            final LocalDateTime modifiedDate) {
         super();
         setProductId(productId);
-        setDocumentNode(Optional.ofNullable(documentNode).map(Heirarchyid::decode).orElse(null));
+        setDocumentNode(Optional.ofNullable(documentNode).map(Hierarchyid::decode).orElse(null));
         setModifiedDate(modifiedDate);
     }
 }

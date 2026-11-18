@@ -50,8 +50,8 @@ import java.util.Objects;
  * @see <a href="https://learn.microsoft.com/en-us/sql/t-sql/data-types/getlevel-database-engine">
  *      GetLevel (Database Engine)</a>
  */
-public final class Heirarchyid
-        implements Comparable<Heirarchyid> {
+public final class Hierarchyid
+        implements Comparable<Hierarchyid> {
 
     /**
      * The maximum length of the binary form, in bytes. The value is {@value}.
@@ -61,7 +61,7 @@ public final class Heirarchyid
     /**
      * The root, {@code /}.
      */
-    public static final Heirarchyid ROOT = new Heirarchyid(List.of(), new byte[0]);
+    public static final Hierarchyid ROOT = new Hierarchyid(List.of(), new byte[0]);
 
     // -------------------------------------------------------------------------------- NESTED TYPES
 
@@ -180,10 +180,10 @@ public final class Heirarchyid
      * @throws IllegalArgumentException when a label is empty, an integer is out of range, or the binary form is
      *                                  longer than {@value #MAX_BYTES} bytes.
      */
-    public static Heirarchyid of(final List<long[]> labels) {
+    public static Hierarchyid of(final List<long[]> labels) {
         Objects.requireNonNull(labels, "labels is null");
         final var copy = labels.stream().map(long[]::clone).toList();
-        return new Heirarchyid(copy, encode(copy));
+        return new Hierarchyid(copy, encode(copy));
     }
 
     /**
@@ -194,7 +194,7 @@ public final class Heirarchyid
      * @return the value of {@code string}.
      * @throws IllegalArgumentException when {@code string} is not a valid representation.
      */
-    public static Heirarchyid parse(final String string) {
+    public static Hierarchyid parse(final String string) {
         Objects.requireNonNull(string, "string is null");
         if (!string.startsWith("/") || !string.endsWith("/")) {
             throw new IllegalArgumentException("not a hierarchyid: " + string);
@@ -220,7 +220,7 @@ public final class Heirarchyid
      * @return the value of {@code bytes}.
      * @throws IllegalArgumentException when {@code bytes} is not a valid binary form.
      */
-    public static Heirarchyid decode(final byte[] bytes) {
+    public static Hierarchyid decode(final byte[] bytes) {
         Objects.requireNonNull(bytes, "bytes is null");
         if (bytes.length > MAX_BYTES) {
             throw new IllegalArgumentException("longer than " + MAX_BYTES + " bytes: " + bytes.length);
@@ -256,7 +256,7 @@ public final class Heirarchyid
         } catch (final IOException ioe) {
             throw new UncheckedIOException(ioe);
         }
-        return labels.isEmpty() ? ROOT : new Heirarchyid(labels, bytes.clone());
+        return labels.isEmpty() ? ROOT : new Hierarchyid(labels, bytes.clone());
     }
 
     private static Range readPrefix(final BitInput input) throws IOException {
@@ -302,7 +302,7 @@ public final class Heirarchyid
     }
 
     // ---------------------------------------------------------------------------------------------
-    private Heirarchyid(final List<long[]> labels, final byte[] bytes) {
+    private Hierarchyid(final List<long[]> labels, final byte[] bytes) {
         super();
         this.labels = labels;
         this.bytes = bytes;
@@ -335,7 +335,7 @@ public final class Heirarchyid
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof Heirarchyid that)) {
+        if (!(obj instanceof Hierarchyid that)) {
             return false;
         }
         return Arrays.equals(bytes, that.bytes);
@@ -349,7 +349,7 @@ public final class Heirarchyid
     // ------------------------------------------------------------------------ java.lang.Comparable
 
     @Override
-    public int compareTo(final Heirarchyid o) {
+    public int compareTo(final Hierarchyid o) {
         return Arrays.compareUnsigned(bytes, o.bytes);
     }
 
@@ -388,7 +388,7 @@ public final class Heirarchyid
      * @param n the number of levels to go up.
      * @return the ancestor {@code n} levels up; {@code null} when {@code n} is greater than the level of this value.
      */
-    public Heirarchyid getAncestor(final int n) {
+    public Hierarchyid getAncestor(final int n) {
         if (n < 0) {
             throw new IllegalArgumentException("negative n: " + n);
         }
@@ -405,7 +405,7 @@ public final class Heirarchyid
      * @param parent the value to check against.
      * @return {@code true} when this value is a descendant of {@code parent}; {@code false} otherwise.
      */
-    public boolean isDescendantOf(final Heirarchyid parent) {
+    public boolean isDescendantOf(final Hierarchyid parent) {
         Objects.requireNonNull(parent, "parent is null");
         if (parent.labels.size() > labels.size()) {
             return false;

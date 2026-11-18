@@ -79,7 +79,7 @@ an `@EmbeddedId`, the association writes it, and `@MapsId` derives the attribute
 | `date`, `time`, `datetime`, `datetime2` | `LocalDate`, `LocalTime`, `LocalDateTime` | |
 | `uniqueidentifier` | `UUID` | Hibernate ORM maps it, with no converter; an identifier is a `String` |
 | `varbinary` | `byte[]` | the driver's bytes |
-| `hierarchyid` | `-common`'s `Heirarchyid` | `HeirarchyidAttributeConverter`, through the serialized form of [MS-SSCLRT] section 2.2; its `toString()` is [`ToString()`](https://learn.microsoft.com/en-us/sql/t-sql/data-types/tostring-database-engine)'s |
+| `hierarchyid` | `-common`'s `Hierarchyid` | `HierarchyidAttributeConverter`, through the serialized form of [MS-SSCLRT] section 2.2; its `toString()` is [`ToString()`](https://learn.microsoft.com/en-us/sql/t-sql/data-types/tostring-database-engine)'s |
 | `geography` | `-common`'s `Geography` | `GeographyAttributeConverter`, through the serialized form of [MS-SSCLRT] section 2.1; its `toString()` is [`STAsText()`](https://learn.microsoft.com/en-us/sql/t-sql/spatial-geography/stastext-geography-data-type)'s, but for the digits of a coordinate |
 | alias types (`Name`, `Flag`, `Phone`, ...) | as their base type | |
 

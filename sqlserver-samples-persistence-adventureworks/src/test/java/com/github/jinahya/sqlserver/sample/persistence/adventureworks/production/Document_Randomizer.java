@@ -22,7 +22,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  */
 
 import com.github.jinahya.object.randomizer.PodamObjectRandomizer;
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 
 import java.util.List;
 import java.util.UUID;
@@ -60,7 +60,7 @@ class Document_Randomizer
         final var instance = super.get();
         final var random = ThreadLocalRandom.current();
         // no installed node is this deep
-        instance.setDocumentNode(Heirarchyid.parse(
+        instance.setDocumentNode(Hierarchyid.parse(
                 "/" + random.nextLong(1L, Integer.MAX_VALUE) + "/" +
                 random.nextLong(1L, Integer.MAX_VALUE) + "/"));
         instance.setRowguid(UUID.randomUUID().toString());

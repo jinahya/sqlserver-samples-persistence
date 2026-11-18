@@ -27,29 +27,29 @@ import java.util.Optional;
 
 /**
  * Converts a {@code hierarchyid} column, which the driver reads and writes as its binary form, to a
- * {@link Heirarchyid} and back.
+ * {@link Hierarchyid} and back.
  */
 @Converter
-public class HeirarchyidAttributeConverter
-        implements AttributeConverter<Heirarchyid, byte[]> {
+public class HierarchyidAttributeConverter
+        implements AttributeConverter<Hierarchyid, byte[]> {
 
     // -------------------------------------------------------------------------------- CONSTRUCTORS
 
     /**
      * Creates a new instance.
      */
-    public HeirarchyidAttributeConverter() {
+    public HierarchyidAttributeConverter() {
         super();
     }
 
     // ---------------------------------------------------------------------------------------------
     @Override
-    public byte[] convertToDatabaseColumn(final Heirarchyid attribute) {
-        return Optional.ofNullable(attribute).map(Heirarchyid::getBytes).orElse(null);
+    public byte[] convertToDatabaseColumn(final Hierarchyid attribute) {
+        return Optional.ofNullable(attribute).map(Hierarchyid::getBytes).orElse(null);
     }
 
     @Override
-    public Heirarchyid convertToEntityAttribute(final byte[] dbData) {
-        return Optional.ofNullable(dbData).map(Heirarchyid::decode).orElse(null);
+    public Hierarchyid convertToEntityAttribute(final byte[] dbData) {
+        return Optional.ofNullable(dbData).map(Hierarchyid::decode).orElse(null);
     }
 }

@@ -319,10 +319,10 @@ Each of the 239 foreign-key columns has an attribute of its key's type, and no `
 | AdventureWorks: `Sales.Store.Demographics`
 
 | link:https://learn.microsoft.com/en-us/sql/t-sql/data-types/hierarchyid-data-type-method-reference[`hierarchyid`]
-| `Heirarchyid`
-| `@Convert(HeirarchyidAttributeConverter)`
+| `Hierarchyid`
+| `@Convert(HierarchyidAttributeConverter)`
 | 3
-| `-common`'s; see <<spatial-and-hierarchy>>. The class is spelled `Heirarchyid`.
+| `-common`'s; see <<spatial-and-hierarchy>>. The class is spelled `Hierarchyid`.
 | AdventureWorks: `HumanResources.Employee.OrganizationNode`, `Production.Document.DocumentNode`, `Production.ProductDocument.DocumentNode`
 
 | link:https://learn.microsoft.com/en-us/sql/t-sql/spatial-geography/spatial-types-geography[`geography`]
@@ -359,7 +359,7 @@ bound. See link:JSON_BINDING.asciidoc[JSON Binding].
 [[spatial-and-hierarchy]]
 == Spatial and hierarchy
 
-A `geography` column is `-common`'s `Geography`, and a `hierarchyid` one its `Heirarchyid`, each through its
+A `geography` column is `-common`'s `Geography`, and a `hierarchyid` one its `Hierarchyid`, each through its
 converter, which reads and writes the serialized form of [MS-SSCLRT] itself. Hibernate Spatial is not used: it
 reads and writes a `geography` with its latitude and longitude swapped; see `README.md`. A keyless class, which no
 converter reaches, takes the column's bytes in its constructor and decodes them.
@@ -439,8 +439,8 @@ Every converter which is not an enum's, with the attributes it converts:
 | AdventureWorks: `Person.Address.SpatialLocation`; WideWorldImporters: `Application.Cities.Location`, `Application.Cities_Archive.Location`, `Application.Countries.Border`, `Application.Countries_Archive.Border`, `Application.StateProvinces.Border`, `Application.StateProvinces_Archive.Border`, `Application.SystemParameters.DeliveryLocation`, `Purchasing.Suppliers.DeliveryLocation`, `Purchasing.Suppliers_Archive.DeliveryLocation`, `Sales.Customers.DeliveryLocation`, `Sales.Customers_Archive.DeliveryLocation`, `Website.Customers.DeliveryLocation`, `Website.Suppliers.DeliveryLocation`
 | `-common`'s; the serialized form of [MS-SSCLRT] section 2.1, read and written by the class itself; see <<spatial-and-hierarchy>>.
 
-| `HeirarchyidAttributeConverter`
-| `Heirarchyid`
+| `HierarchyidAttributeConverter`
+| `Hierarchyid`
 | AdventureWorks: `HumanResources.Employee.OrganizationNode`, `Production.Document.DocumentNode`, `Production.ProductDocument.DocumentNode`
 | `-common`'s; the serialized form of [MS-SSCLRT] section 2.2; see <<spatial-and-hierarchy>>.
 

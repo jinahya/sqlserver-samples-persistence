@@ -22,7 +22,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.humanreso
  */
 
 import com.github.jinahya.object.randomizer.PodamObjectRandomizer;
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -59,7 +59,7 @@ class Employee_Randomizer
         final var instance = super.get();
         final var random = ThreadLocalRandom.current();
         // no installed node is this deep
-        instance.setOrganizationNode(Heirarchyid.parse(
+        instance.setOrganizationNode(Hierarchyid.parse(
                 "/" + random.nextLong(1L, Integer.MAX_VALUE) + "/" +
                 random.nextLong(1L, Integer.MAX_VALUE) + "/"));
         // CK_Employee_BirthDate: from 1930-01-01 to 18 years ago

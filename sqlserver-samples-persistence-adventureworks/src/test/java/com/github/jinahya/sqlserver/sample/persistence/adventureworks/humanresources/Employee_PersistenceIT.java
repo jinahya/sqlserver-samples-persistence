@@ -23,7 +23,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.humanreso
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.mapped.humanresources.MappedEmployee;
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -71,7 +71,7 @@ class Employee_PersistenceIT
                             Employee.NAMED_STORED_PROCEDURE_QUERY_USP_UPDATE_EMPLOYEE_LOGIN)
                     .setParameter(1, employee.getBusinessEntityId())
                     .setParameter(2, Optional.ofNullable(employee.getOrganizationNode())
-                            .map(Heirarchyid::getBytes)
+                            .map(Hierarchyid::getBytes)
                             .orElse(null))
                     .setParameter(3, loginId)
                     .setParameter(4, employee.getJobTitle())

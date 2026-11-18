@@ -20,8 +20,8 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.mapped.pr
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
-import com.github.jinahya.sqlserver.sample.persistence.common.HeirarchyidAttributeConverter;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.HierarchyidAttributeConverter;
 import com.github.jinahya.sqlserver.sample.persistence.common.SqlServerConstants;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsComputedColumn;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsDefault;
@@ -419,7 +419,7 @@ public abstract class MappedDocument {
      *
      * @return current value of {@value #ATTRIBUTE_NAME_DOCUMENT_NODE} attribute.
      */
-    public Heirarchyid getDocumentNode() {
+    public Hierarchyid getDocumentNode() {
         return documentNode;
     }
 
@@ -429,7 +429,7 @@ public abstract class MappedDocument {
      *
      * @param documentNode new value for {@value #ATTRIBUTE_NAME_DOCUMENT_NODE} attribute.
      */
-    public void setDocumentNode(final Heirarchyid documentNode) {
+    public void setDocumentNode(final Hierarchyid documentNode) {
         this.documentNode = documentNode;
     }
 
@@ -713,11 +713,11 @@ public abstract class MappedDocument {
     // stays portable, and is rowguid, which is unique; not updatable: a primary-key column, which
     // Production.ProductDocument references
     @NotNull
-    @Convert(converter = HeirarchyidAttributeConverter.class)
+    @Convert(converter = HierarchyidAttributeConverter.class)
     @Basic(optional = false)
     @Column(name = COLUMN_NAME_DOCUMENT_NODE, nullable = false, insertable = true, updatable = false,
             comment = "Primary key for Document records.")
-    private Heirarchyid documentNode;
+    private Hierarchyid documentNode;
 
     // ---------------------------------------------------------------------------------------------
     // read-only: a computed column; SQL Server derives it, and rejects a value for it (error 271)

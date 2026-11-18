@@ -20,7 +20,7 @@ package com.github.jinahya.sqlserver.sample.persistence.common;
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -32,7 +32,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class HeirarchyidTest {
+class HierarchyidTest {
 
     // the examples of [MS-SSCLRT] section 3.2, and values of AdventureWorks' HumanResources.Employee
     @CsvSource({
@@ -48,9 +48,9 @@ class HeirarchyidTest {
     @ParameterizedTest
     void __(final String string, final String hex) {
         final var bytes = HexFormat.of().parseHex(Optional.ofNullable(hex).orElse(""));
-        final var parsed = Heirarchyid.parse(string);
+        final var parsed = Hierarchyid.parse(string);
         assertThat(parsed.getBytes()).isEqualTo(bytes);
-        final var decoded = Heirarchyid.decode(bytes);
+        final var decoded = Hierarchyid.decode(bytes);
         assertThat(decoded).hasToString(string).isEqualTo(parsed);
     }
 
@@ -66,17 +66,17 @@ class HeirarchyidTest {
             if (string.equals("/-281479271682121.5/")) {
                 continue; // below the lowest range
             }
-            final var expected = Heirarchyid.parse(string);
-            assertThat(Heirarchyid.decode(expected.getBytes())).hasToString(string).isEqualTo(expected);
+            final var expected = Hierarchyid.parse(string);
+            assertThat(Hierarchyid.decode(expected.getBytes())).hasToString(string).isEqualTo(expected);
         }
     }
 
     @Test
     void __outOfRange() {
-        assertThatThrownBy(() -> Heirarchyid.parse("/281479271683152/")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> Heirarchyid.parse("/-281479271682121/")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> Heirarchyid.parse("/1//")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> Heirarchyid.decode(new byte[] {0x58, 0x00}))
+        assertThatThrownBy(() -> Hierarchyid.parse("/281479271683152/")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Hierarchyid.parse("/-281479271682121/")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Hierarchyid.parse("/1//")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Hierarchyid.decode(new byte[] {0x58, 0x00}))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -84,19 +84,19 @@ class HeirarchyidTest {
     void __order() {
         final var values = new String[] {"/", "/-1/", "/0/", "/0.1/", "/1/", "/1/1/", "/1/1.0/", "/1/2/", "/2/"};
         for (int i = 1; i < values.length; i++) {
-            assertThat(Heirarchyid.parse(values[i - 1])).isLessThan(Heirarchyid.parse(values[i]));
+            assertThat(Hierarchyid.parse(values[i - 1])).isLessThan(Hierarchyid.parse(values[i]));
         }
     }
 
     @Test
     void __ancestor() {
-        final var node = Heirarchyid.parse("/1/2.3/4/");
+        final var node = Hierarchyid.parse("/1/2.3/4/");
         assertThat(node.getLevel()).isEqualTo(3);
         assertThat(node.getAncestor(1)).hasToString("/1/2.3/");
-        assertThat(node.getAncestor(3)).isEqualTo(Heirarchyid.ROOT);
+        assertThat(node.getAncestor(3)).isEqualTo(Hierarchyid.ROOT);
         assertThat(node.getAncestor(4)).isNull();
-        assertThat(node.isDescendantOf(Heirarchyid.parse("/1/2.3/"))).isTrue();
-        assertThat(node.isDescendantOf(Heirarchyid.parse("/1/2/"))).isFalse();
-        assertThat(node.isDescendantOf(Heirarchyid.ROOT)).isTrue();
+        assertThat(node.isDescendantOf(Hierarchyid.parse("/1/2.3/"))).isTrue();
+        assertThat(node.isDescendantOf(Hierarchyid.parse("/1/2/"))).isFalse();
+        assertThat(node.isDescendantOf(Hierarchyid.ROOT)).isTrue();
     }
 }

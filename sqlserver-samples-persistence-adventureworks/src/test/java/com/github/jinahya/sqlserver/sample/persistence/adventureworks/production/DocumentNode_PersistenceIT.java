@@ -20,7 +20,7 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -83,7 +83,7 @@ class DocumentNode_PersistenceIT {
                                 (LocalDateTime) row[2]);
                 assertThat(productDocument.getDocumentNode()).hasToString((String) row[3]);
                 assertThat(productDocument.getDocumentNode()).isEqualTo(
-                        Heirarchyid.parse((String) row[3]));
+                        Hierarchyid.parse((String) row[3]));
             }
             return null;
         }));

@@ -20,8 +20,8 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.mapped.hu
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.common.Heirarchyid;
-import com.github.jinahya.sqlserver.sample.persistence.common.HeirarchyidAttributeConverter;
+import com.github.jinahya.sqlserver.sample.persistence.common.Hierarchyid;
+import com.github.jinahya.sqlserver.sample.persistence.common.HierarchyidAttributeConverter;
 import com.github.jinahya.sqlserver.sample.persistence.common.SqlServerConstants;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsComputedColumn;
 import com.github.jinahya.sqlserver.sample.persistence.common.annotation.MsDefault;
@@ -660,7 +660,7 @@ public abstract class MappedEmployee {
      *
      * @return current value of {@value #ATTRIBUTE_NAME_ORGANIZATION_NODE} attribute.
      */
-    public Heirarchyid getOrganizationNode() {
+    public Hierarchyid getOrganizationNode() {
         return organizationNode;
     }
 
@@ -670,7 +670,7 @@ public abstract class MappedEmployee {
      *
      * @param organizationNode new value for {@value #ATTRIBUTE_NAME_ORGANIZATION_NODE} attribute.
      */
-    public void setOrganizationNode(final Heirarchyid organizationNode) {
+    public void setOrganizationNode(final Hierarchyid organizationNode) {
         this.organizationNode = organizationNode;
     }
 
@@ -948,12 +948,12 @@ public abstract class MappedEmployee {
     private String loginId;
 
     // ---------------------------------------------------------------------------------------------
-    @Convert(converter = HeirarchyidAttributeConverter.class)
+    @Convert(converter = HierarchyidAttributeConverter.class)
     @Basic(optional = true)
     @Column(name = COLUMN_NAME_ORGANIZATION_NODE, nullable = true, insertable = true,
             updatable = true,
             comment = "Where the employee is located in corporate hierarchy.")
-    private Heirarchyid organizationNode;
+    private Hierarchyid organizationNode;
 
     // ---------------------------------------------------------------------------------------------
     // read-only: a computed column; SQL Server derives it, and rejects a value for it (error 271)
