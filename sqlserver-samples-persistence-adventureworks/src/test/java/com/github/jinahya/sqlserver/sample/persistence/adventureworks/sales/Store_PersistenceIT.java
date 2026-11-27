@@ -20,11 +20,14 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.sales;
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.object.randomizer.ObjectRandomizerUtils;
 import com.github.jinahya.persistence.test.util.EntityPersisterUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import io.github.jinahya.sqlserver.xml.schema.binding.b95f5e.StoreSurvey;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,6 +40,24 @@ class Store_PersistenceIT
 
     Store_PersistenceIT() {
         super(Store.class, Integer.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves Demographics to target, as stored and as bound
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final Store entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     Store.TABLE_SCHEMA,
+                                     Store.TABLE_NAME,
+                                     Store.COLUMN_NAME_DEMOGRAPHICS,
+                                     Store.COLUMN_NAME_BUSINESS_ENTITY_ID,
+                                     entityInstance.getBusinessEntityId(),
+                                     Store.class,
+                                     Store_.DEMOGRAPHICS,
+                                     entityInstance.getDemographics());
     }
 
     /**

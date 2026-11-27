@@ -20,13 +20,33 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  * #L%
  */
 
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+
+import java.util.Optional;
 
 class Document_PersistenceIT
         extends _Entity_PersistenceIT<Document, String> {
 
     Document_PersistenceIT() {
         super(Document.class, String.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves Document, if any (a folder has none), to target, with its FileExtension
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final Document entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        Optional.ofNullable(entityInstance.getDocument()).ifPresent(b -> ___Content_TestUtils.save(
+                b,
+                ___Content_TestUtils.name(Document.TABLE_NAME, entityInstance.getRowguid(),
+                                          Document.COLUMN_NAME_DOCUMENT) +
+                "." + entityInstance.getFileExtension().strip().replaceFirst("^\\.", "")
+        ));
     }
 }

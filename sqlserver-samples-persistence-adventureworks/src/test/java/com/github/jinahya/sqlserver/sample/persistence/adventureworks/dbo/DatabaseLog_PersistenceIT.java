@@ -20,9 +20,12 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.dbo;
  * #L%
  */
 
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import io.github.jinahya.sqlserver.xml.schema.binding.b872ce.EventInstances;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,6 +39,24 @@ class DatabaseLog_PersistenceIT
 
     DatabaseLog_PersistenceIT() {
         super(DatabaseLog.class, Long.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves XmlEvent to target, as stored and as bound
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final DatabaseLog entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     DatabaseLog.TABLE_SCHEMA,
+                                     DatabaseLog.TABLE_NAME,
+                                     DatabaseLog.COLUMN_NAME_XML_EVENT,
+                                     DatabaseLog.COLUMN_NAME_DATABASE_LOG_ID,
+                                     entityInstance.getDatabaseLogId(),
+                                     DatabaseLog.class,
+                                     DatabaseLog_.XML_EVENT,
+                                     entityInstance.getXmlEvent());
     }
 
     // ---------------------------------------------------------------------------------------------

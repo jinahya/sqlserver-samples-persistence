@@ -20,11 +20,14 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.humanreso
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.object.randomizer.ObjectRandomizerUtils;
 import com.github.jinahya.persistence.test.util.EntityPersisterUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import io.github.jinahya.sqlserver.xml.schema.binding.b3da3e.ResumeType;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,6 +40,24 @@ class JobCandidate_PersistenceIT
 
     JobCandidate_PersistenceIT() {
         super(JobCandidate.class, Long.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves Resume to target, as stored and as bound
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final JobCandidate entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     JobCandidate.TABLE_SCHEMA,
+                                     JobCandidate.TABLE_NAME,
+                                     JobCandidate.COLUMN_NAME_RESUME,
+                                     JobCandidate.COLUMN_NAME_JOB_CANDIDATE_ID,
+                                     entityInstance.getJobCandidateId(),
+                                     JobCandidate.class,
+                                     JobCandidate_.RESUME,
+                                     entityInstance.getResume());
     }
 
     /**

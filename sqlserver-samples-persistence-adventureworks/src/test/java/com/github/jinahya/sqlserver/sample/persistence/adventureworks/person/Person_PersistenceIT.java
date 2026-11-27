@@ -20,11 +20,14 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.person;
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.object.randomizer.ObjectRandomizerUtils;
 import com.github.jinahya.persistence.test.util.EntityPersisterUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import io.github.jinahya.sqlserver.xml.schema.binding.b9c1be.IndividualSurvey;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,6 +40,33 @@ class Person_PersistenceIT
 
     Person_PersistenceIT() {
         super(Person.class, Integer.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves AdditionalContactInfo and Demographics to target, as stored and as bound
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final Person entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     Person.TABLE_SCHEMA,
+                                     Person.TABLE_NAME,
+                                     Person.COLUMN_NAME_ADDITIONAL_CONTACT_INFO,
+                                     Person.COLUMN_NAME_BUSINESS_ENTITY_ID,
+                                     entityInstance.getBusinessEntityId(),
+                                     Person.class,
+                                     Person_.ADDITIONAL_CONTACT_INFO,
+                                     entityInstance.getAdditionalContactInfo());
+        ___Content_TestUtils.saveXml(entityManager,
+                                     Person.TABLE_SCHEMA,
+                                     Person.TABLE_NAME,
+                                     Person.COLUMN_NAME_DEMOGRAPHICS,
+                                     Person.COLUMN_NAME_BUSINESS_ENTITY_ID,
+                                     entityInstance.getBusinessEntityId(),
+                                     Person.class,
+                                     Person_.DEMOGRAPHICS,
+                                     entityInstance.getDemographics());
     }
 
     // ---------------------------------------------------------------------------------------------

@@ -20,13 +20,34 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  * #L%
  */
 
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
 import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 
 class Illustration_PersistenceIT
         extends _Entity_PersistenceIT<Illustration, Integer> {
 
     Illustration_PersistenceIT() {
         super(Illustration.class, Integer.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves Diagram to target, as stored; the attribute is the text itself
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final Illustration entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     Illustration.TABLE_SCHEMA,
+                                     Illustration.TABLE_NAME,
+                                     Illustration.COLUMN_NAME_DIAGRAM,
+                                     Illustration.COLUMN_NAME_ILLUSTRATION_ID,
+                                     entityInstance.getIllustrationId(),
+                                     Illustration.class,
+                                     null,
+                                     null);
     }
 }

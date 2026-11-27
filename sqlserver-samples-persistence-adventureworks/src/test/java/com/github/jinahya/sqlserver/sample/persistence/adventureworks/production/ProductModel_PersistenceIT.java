@@ -20,12 +20,15 @@ package com.github.jinahya.sqlserver.sample.persistence.adventureworks.productio
  * #L%
  */
 
-import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.object.randomizer.ObjectRandomizerUtils;
 import com.github.jinahya.persistence.test.util.EntityPersisterUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___Content_TestUtils;
+import com.github.jinahya.sqlserver.sample.persistence.adventureworks.___PersistenceIT_Utils;
 import com.github.jinahya.sqlserver.sample.persistence.shared._Entity_PersistenceIT;
 import io.github.jinahya.sqlserver.xml.schema.binding.b0fd0e.ProductDescription;
 import io.github.jinahya.sqlserver.xml.schema.binding.b73cae.Root;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -38,6 +41,33 @@ class ProductModel_PersistenceIT
 
     ProductModel_PersistenceIT() {
         super(ProductModel.class, Integer.class, ___PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // saves CatalogDescription and Instructions to target, as stored and as bound
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final ProductModel entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        ___Content_TestUtils.saveXml(entityManager,
+                                     ProductModel.TABLE_SCHEMA,
+                                     ProductModel.TABLE_NAME,
+                                     ProductModel.COLUMN_NAME_CATALOG_DESCRIPTION,
+                                     ProductModel.COLUMN_NAME_PRODUCT_MODEL_ID,
+                                     entityInstance.getProductModelId(),
+                                     ProductModel.class,
+                                     ProductModel_.CATALOG_DESCRIPTION,
+                                     entityInstance.getCatalogDescription());
+        ___Content_TestUtils.saveXml(entityManager,
+                                     ProductModel.TABLE_SCHEMA,
+                                     ProductModel.TABLE_NAME,
+                                     ProductModel.COLUMN_NAME_INSTRUCTIONS,
+                                     ProductModel.COLUMN_NAME_PRODUCT_MODEL_ID,
+                                     entityInstance.getProductModelId(),
+                                     ProductModel.class,
+                                     ProductModel_.INSTRUCTIONS,
+                                     entityInstance.getInstructions());
     }
 
     /**
