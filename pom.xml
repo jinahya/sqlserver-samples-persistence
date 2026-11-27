@@ -4,8 +4,8 @@
 
   <parent>
     <groupId>io.github.jinahya</groupId>
-    <artifactId>jinahya-parent</artifactId>
-    <version>1.1.2</version>
+    <artifactId>jakarta-persistence-applied-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
   </parent>
 
   <groupId>io.github.jinahya</groupId>
@@ -54,126 +54,30 @@
   </issueManagement>
 
   <properties>
-    <!-- https://endoflife.date/eclipse-temurin -->
-    <maven.compiler.source>21</maven.compiler.source>
-    <maven.compiler.target>${maven.compiler.source}</maven.compiler.target>
-    <maven.compiler.release>${maven.compiler.target}</maven.compiler.release>
-    <maven.compiler.parameters>true</maven.compiler.parameters>
-    <maven.compiler.testSource>25</maven.compiler.testSource>
-    <maven.compiler.testTarget>${maven.compiler.testSource}</maven.compiler.testTarget>
-    <maven.compiler.testRelease>${maven.compiler.testSource}</maven.compiler.testRelease>
-    <!-- Jakarta EE 11 is the only supported platform generation. -->
-    <!-- The platform values live here, deliberately *not* in a profile, so that no -->
-    <!-- profile can move the platform out from under the implementations. -->
-    <persistence.version>3.2</persistence.version>
-    <persistence.schemaLocation>https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd</persistence.schemaLocation>
-    <!-- the Jakarta Persistence provider, Hibernate ORM, a provided dependency; persistence.xml reads it -->
-    <persistence-unit.provider>org.hibernate.jpa.HibernatePersistenceProvider</persistence-unit.provider>
-    <metamodel.generator.groupId>org.hibernate.orm</metamodel.generator.groupId>
-    <metamodel.generator.artifactId>hibernate-jpamodelgen</metamodel.generator.artifactId>
-    <metamodel.generator.version>${version.org.hibernate.orm}</metamodel.generator.version>
     <!-- the number of failures after which surefire and failsafe stop; -Dtests.skipAfterFailureCount=0 runs them all -->
     <tests.skipAfterFailureCount>1</tests.skipAfterFailureCount>
-    <version.maven-failsafe>${version.maven-surefire}</version.maven-failsafe>
-    <version.maven-surefire>3.6.1</version.maven-surefire>
-    <!-- https://central.sonatype.com/artifact/com.fasterxml.jackson/jackson-bom/versions -->
-    <version.com.fasterxml.jackson>2.22.4</version.com.fasterxml.jackson>
-    <!-- https://central.sonatype.com/artifact/com.h2database/h2/versions -->
-    <version.com.h2database>2.5.252</version.com.h2database>
-    <!-- https://central.sonatype.com/artifact/com.microsoft.sqlserver/mssql-jdbc/versions -->
-    <version.com.microsoft.sqlserver>13.6.2.jre11</version.com.microsoft.sqlserver>
     <!-- https://central.sonatype.com/artifact/io.github.jinahya/bit-io/versions -->
     <version.io.github.jinahya.bit-io>4.2.0</version.io.github.jinahya.bit-io>
-    <!-- https://central.sonatype.com/artifact/io.github.jinahya/jinahya-object-randomizer/versions -->
-    <version.io.github.jinahya.jinahya-object-randomizer>0.0.7</version.io.github.jinahya.jinahya-object-randomizer>
-    <!-- https://central.sonatype.com/artifact/io.github.jinahya/jinahya-persistence-more/versions -->
-    <version.io.github.jinahya.jinahya-persistence>0.6.12-SNAPSHOT</version.io.github.jinahya.jinahya-persistence>
     <!-- https://central.sonatype.com/artifact/io.github.jinahya/sqlserver-xml-schema-binding/versions -->
     <version.io.github.jinahya.sqlserver-xml-schema-binding>0.0.5</version.io.github.jinahya.sqlserver-xml-schema-binding>
-    <!-- https://jakarta.ee/specifications/platform/11/ -->
-    <!-- https://central.sonatype.com/artifact/jakarta.platform/jakarta.jakartaee-bom/versions -->
-    <!-- 11.0.0 manages: jakarta.persistence-api 3.2.0, jakarta.validation-api 3.1.1, -->
-    <!--                 jakarta.enterprise.cdi-api 4.1.0, jakarta.el-api 6.0.1 -->
-    <version.jakarta.jakartaee-bom>11.0.0</version.jakarta.jakartaee-bom>
     <!-- Jakarta XML Binding 4.0; not in the Jakarta EE 11 platform, so not in its BOM, and versioned here -->
     <!-- https://central.sonatype.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api/versions -->
     <version.jakarta.xml.bind-api>4.0.5</version.jakarta.xml.bind-api>
-    <!-- https://central.sonatype.com/artifact/nl.jqno.equalsverifier/equalsverifier-nodep/versions -->
-    <version.nl.jqno.equalsverifier>4.5.2</version.nl.jqno.equalsverifier>
-    <!-- https://central.sonatype.com/artifact/org.assertj/assertj-core/versions -->
-    <version.org.assertj>4.0.0-M1</version.org.assertj>
-    <!-- JSON Processing 2.1 (EE 11); 1.1.7 takes the BOM's json-api 2.1.3, and is the one Yasson 3.0.4 takes -->
-    <!-- https://central.sonatype.com/artifact/org.eclipse.parsson/parsson/versions -->
-    <version.org.eclipse.parsson>1.1.9</version.org.eclipse.parsson>
-    <!-- JSON Binding 3.0 (EE 11); 3.0.4 takes the BOM's json.bind-api 3.0.1 and json-api 2.1.3 -->
-    <!-- https://central.sonatype.com/artifact/org.eclipse/yasson/versions -->
-    <version.org.eclipse.yasson>3.0.5</version.org.eclipse.yasson>
-    <!-- hibernate-validator: 9 / expressly: 6 -->
-    <!-- https://central.sonatype.com/artifact/org.glassfish.expressly/expressly/versions -->
-    <version.org.glassfish.expressly>6.0.0</version.org.glassfish.expressly>
     <!-- https://central.sonatype.com/artifact/org.glassfish.jaxb/jaxb-runtime/versions -->
     <version.org.glassfish.jaxb>4.0.9</version.org.glassfish.jaxb>
-    <!-- https://central.sonatype.com/artifact/org.hibernate.orm/hibernate-platform/versions -->
-    <version.org.hibernate.orm>7.4.15.Final</version.org.hibernate.orm>
-    <!-- https://central.sonatype.com/artifact/org.hibernate.validator/hibernate-validator/versions -->
-    <version.org.hibernate.validator>9.1.6.Final</version.org.hibernate.validator>
-    <!-- https://central.sonatype.com/artifact/org.junit/junit-bom/versions -->
-    <version.org.junit>6.1.3</version.org.junit>
-    <!-- https://central.sonatype.com/artifact/org.slf4j/slf4j-bom/versions -->
-    <version.org.slf4j>2.0.20</version.org.slf4j>
-    <!-- https://central.sonatype.com/artifact/uk.co.jemos.podam/podam/versions -->
-    <version.uk.co.jemos.podam>8.0.2.RELEASE</version.uk.co.jemos.podam>
   </properties>
 
   <dependencyManagement>
     <dependencies>
-
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>sqlserver-samples-persistence-common</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.fasterxml.jackson</groupId>
-        <artifactId>jackson-bom</artifactId>
-        <version>${version.com.fasterxml.jackson}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <version>${version.com.h2database}</version>
-      </dependency>
-      <dependency>
-        <groupId>com.microsoft.sqlserver</groupId>
-        <artifactId>mssql-jdbc</artifactId>
-        <version>${version.com.microsoft.sqlserver}</version>
-      </dependency>
-      <dependency>
         <groupId>io.github.jinahya</groupId>
         <artifactId>bit-io</artifactId>
         <version>${version.io.github.jinahya.bit-io}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-object-randomizer</artifactId>
-        <version>${version.io.github.jinahya.jinahya-object-randomizer}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-persistence-more</artifactId>
-        <version>${version.io.github.jinahya.jinahya-persistence}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-persistence-more-test</artifactId>
-        <version>${version.io.github.jinahya.jinahya-persistence}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-persistence-test-utils</artifactId>
-        <version>${version.io.github.jinahya.jinahya-persistence}</version>
       </dependency>
       <dependency><!-- the EVENTDATA() schema, http://schemas.microsoft.com/sqlserver/2006/11/eventdata -->
         <groupId>io.github.jinahya</groupId>
@@ -225,78 +129,16 @@
         <artifactId>sqlserver-xml-schema-binding-b73cae</artifactId>
         <version>${version.io.github.jinahya.sqlserver-xml-schema-binding}</version>
       </dependency>
-      <dependency><!-- https://central.sonatype.com/artifact/jakarta.platform/jakarta.jakartaee-bom/versions -->
-        <groupId>jakarta.platform</groupId>
-        <artifactId>jakarta.jakartaee-bom</artifactId>
-        <version>${version.jakarta.jakartaee-bom}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
       <dependency>
         <groupId>jakarta.xml.bind</groupId>
         <artifactId>jakarta.xml.bind-api</artifactId>
         <version>${version.jakarta.xml.bind-api}</version>
       </dependency>
       <dependency>
-        <groupId>nl.jqno.equalsverifier</groupId>
-        <artifactId>equalsverifier-nodep</artifactId>
-        <version>${version.nl.jqno.equalsverifier}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.assertj</groupId>
-        <artifactId>assertj-core</artifactId>
-        <version>${version.org.assertj}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse</groupId>
-        <artifactId>yasson</artifactId>
-        <version>${version.org.eclipse.yasson}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.parsson</groupId>
-        <artifactId>parsson</artifactId>
-        <version>${version.org.eclipse.parsson}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.glassfish.expressly</groupId>
-        <artifactId>expressly</artifactId>
-        <version>${version.org.glassfish.expressly}</version>
-      </dependency>
-      <dependency>
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-runtime</artifactId>
         <version>${version.org.glassfish.jaxb}</version>
       </dependency>
-      <dependency>
-        <groupId>org.hibernate.orm</groupId>
-        <artifactId>hibernate-core</artifactId>
-        <version>${version.org.hibernate.orm}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.hibernate.validator</groupId>
-        <artifactId>hibernate-validator</artifactId>
-        <version>${version.org.hibernate.validator}</version>
-      </dependency>
-      <dependency><!-- https://search.maven.org/artifact/org.junit/junit-bom -->
-        <groupId>org.junit</groupId>
-        <artifactId>junit-bom</artifactId>
-        <version>${version.org.junit}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-bom</artifactId>
-        <version>${version.org.slf4j}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>uk.co.jemos.podam</groupId>
-        <artifactId>podam</artifactId>
-        <version>${version.uk.co.jemos.podam}</version>
-      </dependency>
-
     </dependencies>
   </dependencyManagement>
   <dependencies>
@@ -331,7 +173,7 @@
       <scope>test</scope>
     </dependency>
     <dependency><!-- the Jakarta JSON Binding implementation -->
-      <groupId>org.eclipse</groupId>
+      <groupId>org.eclipse.yasson</groupId>
       <artifactId>yasson</artifactId>
       <scope>test</scope>
     </dependency>
@@ -384,18 +226,6 @@
       <plugins>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-compiler-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-compiler-plugin/versions -->
-          <version>3.16.0</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-jar-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-jar-plugin/versions -->
-          <version>3.5.1</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-javadoc-plugin</artifactId>
           <configuration>
             <!-- the JDK's own block tags, which javadoc does not know unless they are registered -->
@@ -416,20 +246,6 @@
                 <head>Implementation Note:</head>
               </tag>
             </tags>
-          </configuration>
-        </plugin>
-        <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>build-helper-maven-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.codehaus.mojo/build-helper-maven-plugin/versions -->
-          <version>3.6.2</version>
-        </plugin>
-        <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>versions-maven-plugin</artifactId>
-          <version>2.22.0</version>
-          <configuration>
-            <processDependencyManagementTransitive>false</processDependencyManagementTransitive>
           </configuration>
         </plugin>
       </plugins>
@@ -473,66 +289,7 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.6.3</version>
-        <executions>
-          <execution>
-            <id>enforce-dependency-convergence</id>
-            <configuration>
-              <rules>
-                <dependencyConvergence />
-              </rules>
-            </configuration>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-          </execution>
-          <execution>
-            <id>enforce-require-java-version</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireJavaVersion>
-                  <version>[25,)</version>
-                </requireJavaVersion>
-              </rules>
-            </configuration>
-          </execution>
-          <execution>
-            <id>enforce-require-maven-version</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireMavenVersion>
-                  <version>[3.6.3,)</version>
-                </requireMavenVersion>
-              </rules>
-            </configuration>
-          </execution>
-          <execution>
-            <!-- a -P naming a profile that does not exist is silently ignored by Maven; this turns
-                 that into a build failure, so that a provider script naming a renamed profile does not
-                 just run the default provider and look green. -->
-            <id>enforce-require-profile-ids-exist</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireProfileIdsExist />
-              </rules>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>${version.maven-surefire}</version>
         <configuration>
           <skipAfterFailureCount>${tests.skipAfterFailureCount}</skipAfterFailureCount>
           <trimStackTrace>false</trimStackTrace>
@@ -541,7 +298,6 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>license-maven-plugin</artifactId>
-        <version>2.7.1</version>
         <configuration>
           <licenseName>apache_v2</licenseName>
         </configuration>
@@ -557,7 +313,6 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-failsafe-plugin</artifactId>
-            <version>${version.maven-failsafe}</version>
             <executions>
               <execution>
                 <goals>

@@ -35,7 +35,7 @@
     <!-- dbo.DatabaseLog.XmlEvent: the converter, and the binding of the EVENTDATA() schema it reads the document with -->
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-more</artifactId>
+      <artifactId>jinahya-persistence-more-11</artifactId>
       <scope>compile</scope>
     </dependency>
     <dependency>
@@ -112,12 +112,12 @@
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-more-test</artifactId>
+      <artifactId>jinahya-persistence-more-test-11</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-test-utils</artifactId>
+      <artifactId>jinahya-persistence-test-utils-11</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -155,7 +155,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>${version.maven-failsafe}</version>
         <configuration>
           <useModulePath>false</useModulePath>
         </configuration>
