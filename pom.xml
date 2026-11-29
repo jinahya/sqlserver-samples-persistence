@@ -53,7 +53,7 @@
     <!-- the number of failures after which surefire and failsafe stop; -Dtests.skipAfterFailureCount=0 runs them all -->
     <tests.skipAfterFailureCount>1</tests.skipAfterFailureCount>
     <!-- https://central.sonatype.com/artifact/io.github.jinahya/bit-io/versions -->
-    <version.io.github.jinahya.bit-io>4.2.0</version.io.github.jinahya.bit-io>
+    <version.io.github.jinahya.bit-io>5.1.1</version.io.github.jinahya.bit-io>
     <!-- https://central.sonatype.com/artifact/io.github.jinahya/sqlserver-xml-schema-binding/versions -->
     <version.io.github.jinahya.sqlserver-xml-schema-binding>0.0.5</version.io.github.jinahya.sqlserver-xml-schema-binding>
     <!-- Jakarta XML Binding 4.0; not in the Jakarta EE 11 platform, so not in its BOM, and versioned here -->
