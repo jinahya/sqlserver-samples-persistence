@@ -128,7 +128,7 @@
       <property name="jakarta.persistence.jdbc.password" value=""/>
       <!-- //////////////////////////////////////////////////////////////////////////////////// schema generation -->
       <!-- the schema is generated from the mappings, then the script adds what it lacks of the database's
-           (defaults, ...); see H2.asciidoc -->
+           (defaults, ...); see the book's SQL_SERVER_H2.asciidoc -->
       <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
       <property name="jakarta.persistence.schema-generation.create-source" value="metadata-then-script"/>
       <property name="jakarta.persistence.schema-generation.create-script-source"

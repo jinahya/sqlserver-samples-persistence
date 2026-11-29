@@ -64,7 +64,7 @@ share, and on nothing of the others, tests included. See `README.md` for the typ
   A class is named after its table within its schema, never with a schema prefix; where one class uses two of the
   same simple name, the second is qualified.
 - **A foreign-key column takes its key's Java type, and has no `@Min` or `@Max`**, wherever it is mapped (a mapped
-  superclass, an id class): the key, not the column's own declaration, decides both. `ATTRIBUTE_MAPPINGS.asciidoc`
+  superclass, an id class): the key, not the column's own declaration, decides both. `ATTRIBUTE_MAPPINGS.asciidoc`, at the root of the book's repository,
   checks every foreign key against its key.
 - **A foreign-key column is read-only in the mapped superclass** unless the column is part of the primary key or of
   another foreign key; then the basic attribute writes it and the association is read-only, except under an
@@ -80,7 +80,7 @@ share, and on nothing of the others, tests included. See `README.md` for the typ
   `*_PersistenceTest`, run by surefire, tests the mapping on it. **Nothing of the ITs changes for H2**: the `-it` unit,
   the ITs, and the randomizers and persisters both share stay as SQL Server needs them. What H2 needs comes through
   Jakarta Persistence's schema generation, a create script and a load script of seeds, generated from the database;
-  a `*_PersistenceTest` which still cannot work is `@Disabled` with the reason. `H2.asciidoc` holds every H2 decision.
+  a `*_PersistenceTest` which still cannot work is `@Disabled` with the reason. `SQL_SERVER_H2.asciidoc`, at the root of the book's repository, holds every H2 decision.
   `-common` has no persistence unit; its `*Test`s, run by surefire, test what needs no database (the `hierarchyid` and
   `geography` codecs), and a database module's ITs test them against SQL Server. The other surefire tests, which need
   no database either, are each module's `<Entity>_Test`s and AdventureWorks' `<Entity>Id_Test`s, of the id classes.
