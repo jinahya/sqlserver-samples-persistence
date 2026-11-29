@@ -72,7 +72,7 @@ public abstract class _Keyless_PersistenceIT<T> {
     private <R> R applyEntityManagerFactory(
             final Function<? super EntityManagerFactory, ? extends R> function) {
         return JinahyaPersistenceTestUtils.applyCachedEntityManagerFactory(persistenceUnitName,
-                                                                           function);
+                function);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -99,7 +99,7 @@ public abstract class _Keyless_PersistenceIT<T> {
         final var columns = columnNames();
         assertThat(columns).isNotEmpty();
         final var sql = "SELECT TOP (1) " + String.join(", ", columns)
-                        + " FROM " + constant("TABLE_SCHEMA") + "." + constant("TABLE_NAME");
+                + " FROM " + constant("TABLE_SCHEMA") + "." + constant("TABLE_NAME");
         applyEntityManagerFactory(emf -> applyEntityManager(emf, em -> {
             final var rows = em.createNativeQuery(sql).getResultList();
             for (final var row : rows) {
