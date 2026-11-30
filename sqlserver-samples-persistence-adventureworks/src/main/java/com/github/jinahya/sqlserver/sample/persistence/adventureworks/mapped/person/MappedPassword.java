@@ -340,6 +340,15 @@ public abstract class MappedPassword {
     private LocalDateTime modifiedDate;
 
     // ---------------------------------------------------------------------------------------------
+    /**
+     * Replaces the hash and the salt of this password with copies of the given bytes. Neither is
+     * hashed here; hashing the password is up to the caller.
+     *
+     * @param passwordBytes the bytes of the password hash.
+     * @param saltBytes     the bytes of the salt.
+     * @throws NullPointerException if either {@code passwordBytes} or {@code saltBytes} is
+     *                              {@code null}.
+     */
     public void setPassword(final byte[] passwordBytes, final byte[] saltBytes) {
         Objects.requireNonNull(passwordBytes, "passwordBytes is null");
         Objects.requireNonNull(saltBytes, "saltBytes is null");
@@ -355,6 +364,15 @@ public abstract class MappedPassword {
         setPassword(passwordBytes, saltBytes);
     }
 
+    /**
+     * Replaces the hash of this password with a copy of the given bytes, and its salt with random
+     * bytes from {@link SecureRandom#getInstanceStrong()}, as many as the
+     * {@value #COLUMN_NAME_PASSWORD_SALT} column holds in Base64.
+     *
+     * @param passwordBytes the bytes of the password hash.
+     * @throws NullPointerException if {@code passwordBytes} is {@code null}.
+     * @throws RuntimeException     if no strong {@link SecureRandom} is available.
+     */
     public void setPassword(final byte[] passwordBytes) {
         Objects.requireNonNull(passwordBytes, "passwordBytes is null");
         final SecureRandom random;
@@ -373,6 +391,13 @@ public abstract class MappedPassword {
         setPassword(passwordBytes, random);
     }
 
+    /**
+     * Replaces the hash and the salt of this password with random bytes from
+     * {@link SecureRandom#getInstanceStrong()}, as many as the {@value #COLUMN_NAME_PASSWORD_HASH}
+     * and the {@value #COLUMN_NAME_PASSWORD_SALT} columns hold in Base64.
+     *
+     * @throws RuntimeException if no strong {@link SecureRandom} is available.
+     */
     public void setPassword() {
         final SecureRandom random;
         try {
